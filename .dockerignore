@@ -1,0 +1,38 @@
+# ===== Version control =====
+.git
+.gitignore
+
+# ===== Virtual environment (re‑created inside the container) =====
+.venv
+venv
+env
+
+# ===== Python cache =====
+__pycache__/
+*.pyc
+
+# ===== Testing & Linting =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+tests/
+
+# ===== Documentation & Notebooks (not needed at runtime) =====
+notebooks/
+*.md
+LICENSE
+
+# ===== Build & CI =====
+Dockerfile
+docker-compose.yml
+Makefile
+
+# ===== Environment & secrets =====
+.env
+.env.local
+
+# ===== IDE / OS =====
+.vscode/
+.idea/
+*.swp
+.DS_Store

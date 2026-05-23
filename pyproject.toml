@@ -1,7 +1,38 @@
 [project]
-name = "credit-decision-intelligence-system"
-version = "0.1.0"
-description = "Add your description here"
+name = "credit-decision-engine"
+version = "1.0.0"
+description = "Credit Decision Intelligence Engine – calibrated PD estimation with binary and triage policy decisioning."
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "lightgbm>=4.0.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "joblib>=1.3.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "pydantic>=2.0.0",
+    "streamlit>=1.28.0",
+    "plotly>=5.17.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
+# Optional: pin specific package sources or enable faster resolution
+# The default settings work fine.
