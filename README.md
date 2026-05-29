@@ -1,3 +1,12 @@
+---
+title: Credit Decision Engine
+emoji: 💰
+colorFrom: indigo
+colorTo: gray
+sdk: docker
+pinned: true
+---
+
 # Credit Decision Engine
 
 > A calibrated credit-risk and policy simulation system built around the separation of probability estimation and lending decisions.

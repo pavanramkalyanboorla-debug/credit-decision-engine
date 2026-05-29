@@ -34,7 +34,8 @@ def train_and_evaluate(
     3. Train base LightGBM
     4. Manually calibrate (Platt & isotonic) on calibration set
     5. Select best calibration method using calibration set Brier
-    6. Export base model, calibrator (if any), engineer, metadata, test probabilities, calibration plot
+    6. Export base model, calibrator (if any), engineer, metadata,
+       test probabilities, calibration plot, and training engineered sample
     """
     # ── 1. Split ──
     train_val, test = train_test_split(
@@ -122,7 +123,12 @@ def train_and_evaluate(
     # Test probabilities for policy optimizer
     joblib.dump(test_prob_best, "artifacts/test_probs.pkl")
 
-    # ── 7. Calibration curve visualization (test set, best method) ──
+    # ── 7. Training engineered sample for Data Quality estimator ──
+    # Save a subset (up to 5000 rows) of the engineered training features
+    sample_size = min(5000, len(X_train))
+    np.save("artifacts/training_engineered_sample.npy", X_train.values[:sample_size])
+
+    # ── 8. Calibration curve visualization (test set, best method) ──
     fig, ax = plt.subplots(figsize=(6, 6))
     # Uncalibrated
     prob_true_uncal, prob_pred_uncal = calibration_curve(
